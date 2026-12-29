@@ -1,49 +1,40 @@
 # Gen Workspace Extensions
 
-This is the Genius Dynamics catalog for [Gen Workspace](https://github.com/geniusdynamics/gen-workspace), derived from [Cowork.inc's extension catalog](https://github.com/coworkinc/extensions). The public catalog is [`extensions.json`](https://raw.githubusercontent.com/geniusdynamics/gen-workspace-extensions/main/extensions.json).
+This is the Genius Dynamics catalog for the Admin library and release checks in [Gen Workspace](https://github.com/geniusdynamics/gen-workspace). Consumers read the public [`extensions.json`](https://raw.githubusercontent.com/geniusdynamics/gen-workspace-extensions/main/extensions.json). Older builds may still use the [Cowork.inc catalog](https://github.com/coworkinc/extensions); changing this file does not change an installed build.
 
-This repository contains listing metadata. Plugin source, icons, version tags and releases stay in the individual repositories named by the entries. The catalog's MIT license covers this repository. Check each plugin's license at the listed tag before bundling it; the license on a repository's default branch can differ.
+The 30 active entries point to exact Git commits in the named `geniusdynamics` plugin repositories. Each is an independent root imported from a verified upstream `main` snapshot with an MIT root license and matching package declaration. The entries keep their original plugin IDs and package versions. `app-email` lives in `geniusdynamics/gw-plugin-app-mail`, `email-spamml` lives in `geniusdynamics/gw-spamml`, and `tracking` remains an alias for `email-tracking`.
 
-Published Gen Workspace builds currently fetch the upstream catalog for the Admin library and release checks. This catalog is a separate submission and review destination until the application switches its catalog URL. Existing `mailflare.config.json` pins, `coworkinc` package ownership and `@mailflare/plugin-sdk` imports are unchanged.
+These snapshots have no GitHub releases, version tags or release assets. The package version is compatibility metadata: it does not identify the source, and a same-numbered upstream tag may be AGPL. Gen Workspace builds that use the new catalog resolve reviewed downloads through their own trusted source lock. A listing cannot authorize a download or substitute an upstream tag for a locked snapshot.
 
-There is no automatic rebuild. To list a plugin or update a listing, use the [Gen Workspace publishing guide](https://github.com/geniusdynamics/gen-workspace/blob/main/docs/releasing-a-plugin.md) and open a pull request against this repository's `main`. A maintainer reviews and merges it.
+The catalog has its own [MIT license](LICENSE). Check the license and any nested notices at each pinned plugin commit before reuse. The `email-spamml` snapshot retains its [model MIT license][model-mit], [Apache-2.0 license][model-apache] and [model notice][model-notice]. Import verification covered source trees and notices; it did not test the plugins at runtime or independently clear dependencies and assets.
 
 ## Entry fields
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `name`, `kind`, `description` | From the plugin's `package.json` (`mailflare` block). `kind` is `app`, `feature`, `provider`, `database`, `sending` or `receiving` |
-| `author` | Optional, who made it |
-| `icon` | Address of an image, or `null` |
-| `content` | Plugin README text for catalog consumers that display it |
-| `repository` | `owner/repository` where releases are published |
-| `version`, `publishedAt`, `notes` | The listed GitHub release's version, publish time and release notes |
-| `mailflare`, `sdk`, `requires` | Version ranges the plugin works with, and the plugins it needs |
-| `oldNames` | Optional, former ids if the plugin was renamed |
+| `id`, `name`, `kind`, `description`, `author` | From the plugin's `package.json` (`mailflare` block). `author` is `null` when absent. `kind` is `app`, `feature`, `provider`, `database`, `sending` or `receiving`. |
+| `icon`, `content` | A pinned icon URL (or `null`) and Markdown links to the pinned README and licenses. |
+| `repository`, `sourceCommit` | The `owner/repository` and full commit SHA of the published snapshot. |
+| `version`, `publishedAt`, `notes` | The snapshot's package version, release timestamp (`null` for a commit-only snapshot) and source provenance. |
+| `mailflare`, `sdk`, `requires` | Supported Gen Workspace and SDK version ranges, and hard plugin dependencies. |
+| `oldNames` | Optional, verified former IDs. |
+| `app` | For apps, the `href`, `pages` and `routes` declared by the snapshot. |
 
-Keep entries sorted by `id`, one entry per plugin, tabs for indentation. The `id` must not be used by another entry or be one of its `oldNames`. Change only your own entry.
+Keep `format: 1` and one entry per plugin, sorted by `id` with tab indentation. IDs and aliases must be unique and must not overlap.
 
-## New version
+## Review and sync
 
-Publish the release in the plugin's own repository first. Verify that its tag, manifest version and plugin ID match the listing. Then open a pull request that updates `version`, `publishedAt`, `notes`, the ranges, and `description` / `content` if they changed.
+1. Review the candidate commit in an isolated source clone. Verify the package ID and version, root license and package declaration, nested notices and changed files. Review the exact tree even when the version has stayed the same.
+2. Publish the reviewed snapshot to its Genius Dynamics plugin repository and verify the public commit and tree. Keep the upstream commit ID and notices. Review upstream changes by source commit; do not merge upstream catalog or plugin histories, import tags, or copy old AGPL material into active listings.
+3. Open a pull request against this repository's `main` with the updated listing. Verify that the Gen Workspace trusted source lock agrees on the plugin ID, version, repository and commit before offering a new source for installation. Check aliases, dependencies and version ordering; do not replace a listing with an older package or use an upstream tag as a fallback.
 
-## Sync from upstream
+Catalog updates are reviewed in Git; there is no automatic rebuild or sync.
 
-In a clone of this repository, add `upstream` once if it is not already configured:
+## Excluded entries
 
-```sh
-git remote add upstream https://github.com/coworkinc/extensions.git
-```
+The [previous catalog][previous] preserves the old release listings for reference. The active catalog supersedes those upstream listings and does not carry forward `email-nightmail` (`owaiss0/coworkinc-email-nightmail`, `0.1.0`), a third-party entry outside the verified snapshot set. `gw-plugin-email-inbuxa` and `gw-plugin-storage-gendrive` are separate skeleton repositories and are not listed.
 
-Fetch both remotes, then merge on a review branch:
-
-```sh
-git fetch --tags upstream
-git fetch origin
-git switch -c sync/upstream-catalog origin/main
-git log --oneline HEAD..upstream/main
-git diff --stat HEAD...upstream/main
-git merge --no-commit --no-ff upstream/main
-```
-
-Review the merged catalog and any conflicts before committing and opening a pull request. Keep the Gen Workspace links, upstream license notices and actual package coordinates. Review any new GitHub workflows before transferring refs. Keep unreviewed or divergent refs as local `upstream/*` tracking refs. Transfer an approved branch or tag by explicit ref only; if the destination already has a different tag or a branch that cannot fast-forward, leave it intact.
+[previous]: https://github.com/geniusdynamics/gen-workspace-extensions/blob/87a206bc88cc94b334cfd234f10b6c7d2c237355/extensions.json
+[model-mit]: https://github.com/geniusdynamics/gw-spamml/blob/07623eb4bc884af2ac6e0e35d4c3907f01746032/src/model/LICENSE
+[model-apache]: https://github.com/geniusdynamics/gw-spamml/blob/07623eb4bc884af2ac6e0e35d4c3907f01746032/src/model/LICENSE-APACHE-2.0
+[model-notice]: https://github.com/geniusdynamics/gw-spamml/blob/07623eb4bc884af2ac6e0e35d4c3907f01746032/src/model/NOTICE
