@@ -8,6 +8,8 @@ These snapshots have no GitHub releases, version tags or release assets. The pac
 
 The catalog has its own [MIT license](LICENSE). Check the license and any nested notices at each pinned plugin commit before reuse. The `email-spamml` snapshot retains its [model MIT license][model-mit], [Apache-2.0 license][model-apache] and [model notice][model-notice]. Gen Workspace's combined tests, strict typecheck, and default Worker and Node builds passed against the exact follow-up sources. This verification does not independently clear dependencies or assets.
 
+For the 29 December 2026 imports, see the [license history audit](docs/audit/plugin-license-history.md) and [initial import provenance](docs/audit/plugin-import-provenance.json). These records cover the original upstream snapshots and their exact-tree imports. Use [`extensions.json`](extensions.json) for the current catalog pins.
+
 ## Entry fields
 
 | Field | Meaning |
